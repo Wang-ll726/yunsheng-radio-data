@@ -1,0 +1,99 @@
+p1^广东~浙江~江苏~吉林~天津~甘肃~山东~四川~山西~河北~安徽~新疆~江西~湖北~重庆~北京~湖南~福建~上海~宁夏~河南~辽宁~贵州~内蒙古~黑龙江~陕西~云南^新闻~综合~音乐~交通~电视^ls-hw.qtfm.cn~lhttp-hw.qtfm.cn~ls.qingting.fm~lhttp.qingting.fm~l.cztvcloud.com~live.wjyanghu.com~stream9.jlntv.cn~stream5.jlntv.cn~stream3.jlntv.cn~stream7.jlntv.cn~play.jinnantv.top~play.kankanlive.com~live.ximalaya.com~live.schstv.com:90~live.gprmt.cn~jwcdnqx.hebyun.com.cn~play-sh.quklive.com~183.222.248.153:81~apisave.jxnn.cn~218.31.201.189:9000~jwplay.hebyun.com.cn~218.95.14.41:8030~222.209.86.154:1009~live.yumentv.cn:30600~218.84.127.245:1027~lhttp.qtfm.cn~175.155.106.72:89~stream11.jlntv.cn~live.ijjnews.com~rscdn.ajmide.com~live.gdtv.ah.cn~p2hs.vzan.com~play-a2.quklive.com~live-new.chinashishi.net~p2.vzan.com~liveplay-srs.voc.com.cn~183.64.174.171:10124~218.64.164.152:5021~pili-live-hls-bjhr-tv.huairtv.com~live.xmcdn.com~asiafm.vip:8000
+鹤山人民广播电台（交通）^0|/live/1286/64k.m3u8?format=aac^0^0^^^^0^^1|/live/1286/64k.mp3~0|/live/1286/64k.m3u8~2|/live/1286.m3u8~3|/live/1286/64k.mp3
+Shangyu News TV^h4|/channels/lantian/SXshangyu1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXshangyu1/720p.m3u8
+Siaoshan News TV^h4|/channels/lantian/SXxiaoshan1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXxiaoshan1/720p.m3u8
+Siaoshan Life TV^h4|/channels/lantian/SXxiaoshan2/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXxiaoshan2/720p.m3u8
+Sinchang News TV^h4|/channels/lantian/SXxinchang1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXxinchang1/720p.m3u8
+兰溪人民广播电台^h4|/channels/lantian/SXlanxiaud/128k.m3u8^1^2^^^^0^^4|/channels/lantian/SXlanxiaud/128k.m3u8
+Shangyu TV Series TV^h4|/channels/lantian/SXshangyu2/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXshangyu2/720p.m3u8
+Wukin News TV^5|/live/CH1.m3u8^2^1^^^^0^^
+Yunho TV^h4|/channels/lantian/SXyunhe1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXyunhe1/720p.m3u8
+Kaihwa TV^h4|/channels/lantian/SXkaihua1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXkaihua1/720p.m3u8
+Yurao Culture TV^h4|/channels/lantian/SXyuyao2/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXyuyao2/720p.m3u8
+象山综合广播^h4|/channels/lantian/SXxiangshanaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXxiangshanaud/128k.m3u8
+Wuyi News TV^h4|/channels/lantian/SXwuyi1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXwuyi1/720p.m3u8
+Yurao News TV^h4|/channels/lantian/SXyuyao1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXyuyao1/720p.m3u8
+Wukin Metro Radio^5|/live/CH6.m3u8^2^1^^^^0^^
+靖宇县综合广播^h6|/jygb/playlist.m3u8^3^0^^^^0^^
+Lungyou Life & Entertainment^h4|/channels/lantian/SXlongyou2/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXlongyou2/720p.m3u8
+苍南广播^h4|/channels/lantian/SXcangnanaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXcangnanaud/128k.m3u8
+Sinchang Voice of Tienmu^h4|/channels/lantian/SXxinchangaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXxinchangaud/128k.m3u8
+Wukin Life TV^5|/live/CH2.m3u8^2^1^^^^0^^
+萧山综合广播^4|/channels/lantian/SXxiaoshanaud1/128k.m3u8^1^1^^^^0^^
+Wangtsing TV^h7|/wq/sd/live.m3u8^3^1^^^^0^^7|/wq/sd/live.m3u8
+Wencheng News TV^h4|/channels/lantian/SXwencheng1/720p.m3u8^1^1^^^^0^^4|/channels/lantian/SXwencheng1/720p.m3u8
+东丰综合广播^h8|/dfgb/playlist.m3u8^3^0^^^^0^^
+缙云广播^h4|/channels/lantian/SXjinyunaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXjinyunaud/128k.m3u8
+萧山有线广播^h4|/channels/lantian/SXxiaoshanaud2/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXxiaoshanaud2/128k.m3u8
+桦甸综合广播^h6|/aac_huadiangb/sd/live.m3u8^3^0^^^^0^^
+集安综合广播^h8|/jagb/playlist.m3u8^3^0^^^^0^^
+洞头广播^h4|/channels/lantian/SXdongtouaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXdongtouaud/128k.m3u8
+双辽综合广播^h8|/slgb/playlist.m3u8^3^0^^^^0^^
+武义广播^h4|/channels/lantian/SXwuyiaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXwuyiaud/128k.m3u8
+龙井综合广播^h6|/longjinggb/playlist.m3u8^3^0^^^^0^^
+乾安综合广播^h9|/qagb/playlist.m3u8^3^0^^^^0^^
+永嘉综合广播^h4|/channels/lantian/SXyongjiaaud/128k.m3u8^1^2^^^^0^^4|/channels/lantian/SXyongjiaaud/128k.m3u8
+前郭综合广播^h8|/qggb/playlist.m3u8^3^0^^^^0^^
+九台区综合广播^h6|/aac_jiutaigb/sd/live.m3u8^3^0^^^^0^^
+临江县综合广播^h6|/aac_linjianggb/sd/live.m3u8^3^0^^^^0^^
+云和广播^h4|/channels/lantian/SXyunheaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXyunheaud/128k.m3u8
+梨树北方交通之声(2)^h8|/lsgb/playlist.m3u8^3^3^^^^0^^1|/live/5022538/64k.mp3
+珲春综合广播^h6|/hcgb/playlist.m3u8^3^0^^^^0^^
+永吉县人民广播电台(2)^h6|/yongjigb/playlist.m3u8^3^2^^^^0^^h3|/live/5021975/64k.mp3
+嵊泗广播^h4|/channels/lantian/SXshengsiaud/128k.m3u8^1^0^^^^0^^4|/channels/lantian/SXshengsiaud/128k.m3u8
+伊通综合广播（2）^h8|/ytgb/playlist.m3u8^3^1^^^^0^^
+江源综合广播^h6|/jiangyuangb/playlist.m3u8^3^0^^^^0^^
+通榆综合广播^h9|/tygb/playlist.m3u8^3^0^^^^0^^
+遂昌综合广播^h4|/channels/lantian/SXsuichangaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXsuichangaud/128k.m3u8
+津南之声^h10|/live/JNTV2.m3u8^4^1^^^^0^^
+夏河电视台汉藏双语综合频道^h11|/live/1711956137852982.m3u8^5^4^^^^0^^11|/live/1711956137852982.m3u8
+玛曲电视台^11|/live/1711955176432990.m3u8^5^4^^^^0^^
+崂山921^12|/radio-first-page-app/live/2806/64.m3u8?transcode=ts^6^2^^^^0^^3|/live/2806/64k.mp3
+黑水综合广播·猛河之声^h13|/live/mhzs.m3u8^7^1^^^^0^^
+高平综合广播^14|/aac_FM885/playlist.m3u8^8^2^^^^0^^
+任丘新闻综合广播^h15|/live/rqgb/1500k/tzwj_video.m3u8^9^1^^^^0^^15|/live/rqgb/1500k/tzwj_video.m3u8
+Shangyu People Radio^h4|/channels/lantian/SXshangyuaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXshangyuaud/128k.m3u8
+Siaoshan FM Radio^h4|/channels/lantian/SXxiaoshanaud1/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXxiaoshanaud1/128k.m3u8
+余姚广播^h4|/channels/lantian/SXyuyaoaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXyuyaoaud/128k.m3u8
+江山市广播电视台广播节目^h16|/live/1621846880977914.m3u8^1^4^^^^0^^16|/live/1621846880977914.m3u8
+会宁综合广播^11|/live/1721805639071291.m3u8^5^1^^^^0^^
+渠县新闻综合广播^h17|/hls/nu6vbbdw.m3u8^7^1^^^^0^^
+丰宁综合广播^h15|/live/fengningguangbo/1500k/tzwj_video.m3u8^9^1^^^^0^^15|/live/fengningguangbo/1500k/tzwj_video.m3u8
+泾县新闻综合广播^18|/hls/jxfm/playlist.m3u8^10^2^^^^0^^
+吉木萨尔综合广播^h19|/api/material/local/mnt/yinping1/prog_index.m3u8^11^1^^^^0^^
+肃宁综合广播^15|/live/snrmgb01/1500k/tzwj_video.m3u8^9^2^^^^0^^
+永昌综合广播^11|/live/1770863457995110.m3u8^5^2^^^^0^^
+滦平综合广播^20|/live/FM978/1500k/tzwj_video.m3u8^9^1^^^^0^^
+章贡综合广播^h21|/ch0.m3u8^12^2^^^^0^^
+诸暨综合广播^h4|/channels/lantian/SXzhujiaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXzhujiaud/128k.m3u8
+三河综合广播^15|/live/jiyunsanhe1/1500k/tzwj_video.m3u8^9^1^^^^0^^
+双流综合广播·空港之声^h22|/hls/main/playlist.m3u8^7^2^^^^0^^
+玉门综合广播^h23|/hls/_GuBFRBNR/playlist.m3u8^5^1^^^^0^^
+玛纳斯综合广播^h24|/hls/main0/playlist.m3u8^11^1^^^^0^^
+青田广播^h4|/channels/lantian/SXqingtianaud/128k.m3u8^1^1^^^^0^^4|/channels/lantian/SXqingtianaud/128k.m3u8
+临安综合广播^0|/live/20005/64k.m3u8?format=aac^1^0^^^^0^^1|/live/20005/64k.mp3~25|/live/20005/64k.mp3
+义乌新闻^0|/live/20537/64k.m3u8?format=aac^1^1^^^^0^^1|/live/20537/64k.mp3
+乐至综合广播^h26|/live6/live6.m3u8^7^1^^^^0^^
+公安县综合广播^0|/live/5063/64k.m3u8?format=aac^13^1^^^^0^^1|/live/5063/64k.mp3
+梅河口人民广播电台^0|/live/20500115/64k.m3u8?format=aac^3^0^^^^0^^1|/live/20500115/64k.mp3~0|/live/20500115/64k.m3u8~3|/live/20500115/64k.mp3
+永川之声100.7（HLS）^0|/live/20210236/64k.m3u8?format=aac^14^3^^^^0^^3|/live/20210236/64k.mp3~0|/live/20210236/64k.m3u8~1|/live/20210236/64k.mp3
+永康电台^0|/live/5022570/64k.m3u8?format=aac^1^0^^^^0^^0|/live/5022570/64k.m3u8~3|/live/5022570/64k.mp3
+河间综合广播^0|/live/15318503/64k.m3u8?format=aac^9^1^^^^0^^3|/live/15318503/64k.mp3~25|/live/15318503/64k.mp3~0|/live/15318503/64k.m3u8~1|/live/15318503/64k.mp3
+涿州综合广播年代音乐959^0|/live/5021381/64k.m3u8?format=aac^15^2^^^^0^^3|/live/5021381/64k.mp3
+双阳综合广播^h27|/aac_shuangyanggb/sd/live.m3u8^3^1^^^^0^^
+吴江综合广播^0|/live/5022050/64k.m3u8?format=aac^2^0^^^^0^^1|/live/5022050/64k.mp3~3|/live/5022050/64k.mp3
+天长综合频率（HLS）^0|/live/4854/64k.m3u8?format=aac^10^1^^^^0^^1|/live/4854/64k.mp3~0|/live/4854/64k.m3u8~2|/live/4854.m3u8~0|/live/4854.m3u8
+奎屯综合广播^0|/live/20500121/64k.m3u8?format=aac^11^0^^^^0^^3|/live/20500121/64k.mp3
+宜章综合广播^0|/live/15318691/64k.m3u8?format=aac^16^0^^^^0^^0|/live/15318691/64k.m3u8~3|/live/15318691/64k.mp3
+寿光广播电视台^0|/live/20500211/64k.m3u8^6^4^^^^0^^1|/live/20500211/64k.mp3
+滨城广播电视台^0|/live/20500168/64k.m3u8?format=aac^6^4^^^^0^^1|/live/20500168/64k.mp3~0|/live/20500168/64k.m3u8~3|/live/20500168/64k.mp3
+牡丹之声^0|/live/15318316/64k.m3u8?format=aac^6^1^^^^0^^1|/live/15318316/64k.mp3~0|/live/15318316/64k.m3u8~25|/live/15318316/64k.mp3
+界首之声（HLS）^0|/live/20207785/64k.m3u8?format=aac^10^1^^^^0^^3|/live/20207785/64k.mp3
+监利电台Jianli National Radio^0|/live/15318507/64k.m3u8?format=aac^13^0^^^^0^^25|/live/15318507/64k.mp3
+蕲春综合广播^0|/live/5022252/64k.m3u8?format=aac^13^0^^^^0^^3|/live/5022252/64k.mp3~0|/live/5022252/64k.m3u8~1|/live/5022252/64k.mp3
+辛集综合广播^0|/live/5021959/64k.m3u8?format=aac^9^0^^^^0^^1|/live/5021959/64k.mp3~3|/live/5021959/64k.mp3
+都江堰935爱旅游^0|/live/20207773/64k.m3u8?format=aac^7^1^^^^0^^1|/live/20207773/64k.mp3~3|/live/20207773/64k.mp3
+长兴人民广播电台·Up Radio 太湖之声^0|/live/5022311/64k.m3u8?format=aac^1^0^^^^0^^3|/live/5022311/64k.mp3~1|/live/5022311/64k.mp3
+阳信广播电视台^0|/live/5021991/64k.m3u8?format=aac^6^4^^^^0^^3|/live/5021991/64k.mp3
+靖州综合广播^0|/live/20500011/64k.m3u8?format=aac^16^0^^^^0^^1|/live/20500011/64k.mp3~0|/live/20500011/64k.m3u8~3|/live/20500011/64k.mp3
+晋江综合广播^28|/jjrd/sd/live.m3u8^17^1^^^^0^^
