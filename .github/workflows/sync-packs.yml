@@ -1,0 +1,67 @@
+name: sync-packs
+on:
+  push:
+    paths:
+      - .github/workflows/sync-packs.yml
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch packs from object storage
+        run: |
+          set -e
+          mkdir -p packs
+          dl() { curl -fsSL --retry 3 --retry-delay 2 -o "packs/$2" "$1"; echo "$2 $(wc -c < "packs/$2")"; }
+          dl https://aka.doubaocdn.com/s/V1OjXR9EeP "core.json"
+          dl https://aka.doubaocdn.com/s/trV4lp9d5G "meta.json"
+          dl https://aka.doubaocdn.com/s/CiECxseSd9 "net.json"
+          dl https://aka.doubaocdn.com/s/fMA7FHzQ27 "prov-上海.json"
+          dl https://aka.doubaocdn.com/s/bga1mfz5MV "prov-云南.json"
+          dl https://aka.doubaocdn.com/s/N8x4WDnuKZ "prov-内蒙古.json"
+          dl https://aka.doubaocdn.com/s/2eLvdKOrxe "prov-北京.json"
+          dl https://aka.doubaocdn.com/s/hQdQuUtCJz "prov-台湾.json"
+          dl https://aka.doubaocdn.com/s/Jh1sIgcmUc "prov-吉林.json"
+          dl https://aka.doubaocdn.com/s/zLMVyAgTHa "prov-四川.json"
+          dl https://aka.doubaocdn.com/s/UHvoXI36ba "prov-天津.json"
+          dl https://aka.doubaocdn.com/s/kRIayHTsUg "prov-宁夏.json"
+          dl https://aka.doubaocdn.com/s/EACHmV9iOe "prov-安徽.json"
+          dl https://aka.doubaocdn.com/s/2InSniCgAz "prov-山东.json"
+          dl https://aka.doubaocdn.com/s/aUn4IFDmQ6 "prov-山西.json"
+          dl https://aka.doubaocdn.com/s/pQ32Gg478i "prov-广东.json"
+          dl https://aka.doubaocdn.com/s/UeB8dBQB44 "prov-广西.json"
+          dl https://aka.doubaocdn.com/s/YWAiUOV2QU "prov-新疆.json"
+          dl https://aka.doubaocdn.com/s/EvQ421QSXJ "prov-江苏.json"
+          dl https://aka.doubaocdn.com/s/Fldg4dOV05 "prov-江西.json"
+          dl https://aka.doubaocdn.com/s/uiC5OONoRn "prov-河北.json"
+          dl https://aka.doubaocdn.com/s/5bmzQrRWl2 "prov-河南.json"
+          dl https://aka.doubaocdn.com/s/qVmy5Uue9C "prov-浙江.json"
+          dl https://aka.doubaocdn.com/s/SBeiysLxo1 "prov-海南.json"
+          dl https://aka.doubaocdn.com/s/lRUmNiA6LX "prov-湖北.json"
+          dl https://aka.doubaocdn.com/s/QyhV384Vfq "prov-湖南.json"
+          dl https://aka.doubaocdn.com/s/zxg0HRU8vC "prov-澳门.json"
+          dl https://aka.doubaocdn.com/s/JOUrrM2sUP "prov-甘肃.json"
+          dl https://aka.doubaocdn.com/s/31NaJIdfaM "prov-福建.json"
+          dl https://aka.doubaocdn.com/s/WkVjH5skER "prov-西藏.json"
+          dl https://aka.doubaocdn.com/s/qFM5UPLd3w "prov-贵州.json"
+          dl https://aka.doubaocdn.com/s/8Jcr2gb3Lt "prov-辽宁.json"
+          dl https://aka.doubaocdn.com/s/3O9MK0F7P8 "prov-陕西.json"
+          dl https://aka.doubaocdn.com/s/OrcrTJteVe "prov-香港.json"
+          dl https://aka.doubaocdn.com/s/feFlezkfU9 "prov-黑龙江.json"
+          dl https://aka.doubaocdn.com/s/VR71glyiXR "world-亚洲.json"
+          dl https://aka.doubaocdn.com/s/3NKJYRiZiE "world-欧洲.json"
+          dl https://aka.doubaocdn.com/s/SDJhyREWDU "world-北美.json"
+          dl https://aka.doubaocdn.com/s/CBlao6fBHY "world-南美.json"
+          dl https://aka.doubaocdn.com/s/5JOhqumZVV "world-大洋洲.json"
+          dl https://aka.doubaocdn.com/s/BvVfMZZIVa "world-非洲.json"
+          dl https://aka.doubaocdn.com/s/OnZIVcMbud "world-其他.json"
+          ls -la packs | head -5
+      - name: Commit
+        run: |
+          git config user.name pack-bot
+          git config user.email bot@yunsheng.local
+          git add packs
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "chore: sync radio packs"; git push; fi
