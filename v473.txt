@@ -1,0 +1,4 @@
+v2.6.308 / code 473
+横屏：收藏栏 height clamp(54px,15.5vh,80px)（行4 为 auto，自动把下方的波形行压短）；实测 700x316 下 favs 128..182、wave 186..270（原来 wave 100 高、favs 38）。
+旋钮与下方文字间距：.knobcol gap clamp(6px,2vh,12px)、.knobcap margin-top:0，实测旋钮底 146、字顶 152。
+横屏进播客不再叫回状态栏：syncFmImm 的 keep 去掉 pod-open（只剩 vfull），openShell 横屏直接 setImmersive(true)，竖屏才走 setImmersive(false)+setChrome(true)；hideShell 退出时若仍在横屏保持沉浸。
