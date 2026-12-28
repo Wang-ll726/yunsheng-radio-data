@@ -1,0 +1,11 @@
+v2.6.343 code=508 2026-12-28
+修：播放/暂停仍无效——图标闪一下就回、声音不停，媒体卡暂停也无效。
+根因：原生 MediaPlayer 一旦暂停会触发音频配置变化 → 原生 AudioPlaybackCallback 喊 window.__audioFree → 页面“音频让出后补播”立刻 auEl.play() → npPlay 把刚暂停的播放又拉起来；同时 play() 会清掉 userPaused，于是下一轮还能被拉起，形成“按一下就弹回去、声音永远不停”。媒体卡那条路因为判断 !auEl.paused 而直接跳过。
+改动：
+- 适配器新增 __userPaused()（粘性，用户按播放才解除）与 __playing()（读原生 npState 真实播放态）
+- podShouldPlay()、__audioFree 都尊重 __userPaused；用户暂停后看门狗一律不拉
+- 页面暂停事件：判定为“用户按的暂停”时立即 setAudible(false)，不再等 400ms 留窗口
+- 播放键与媒体卡 toggle 改用 __playing() 真值判断；媒体卡 pause/stop 无条件执行 auEl.pause()
+- SysPlayer.pause() 增加 200ms 后复查：仍 isPlaying 则再暂停一次（防个别机型 tail 帧）
+验证（模拟真机：npPause 后发 paused 并主动调 __audioFree）：暂停后 1.2s/3.2s 仍 paused=true、图标为播放键、audible=false、无 npPlay；再点播放→npPlay+setPlaying(true)；媒体卡 toggle 也能暂停；倍速/拖进度/上下集/最小化回归通过
+备份：radio_src/tpl.html.bak_v26343_pausesticky、拾光盒子_v26343_pausesticky.apk
