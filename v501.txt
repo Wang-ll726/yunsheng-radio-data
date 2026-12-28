@@ -1,0 +1,6 @@
+v2.6.336 code=501 2026-12-28
+- 不走原生 MediaPlayer，继续 WebView 路线收拾
+- 关键判断：既然“有时能整夜不断”，就不是硬性封锁，而是外部事件（其他应用抢音频/音频路由变化）导致 WebView 暂停媒体，之后焦点还在别人手里时 play() 被驳回
+- 新增：原生 registerAudioPlaybackCallback 只观测不申请焦点，音频占用变化就通知页面 window.__audioFree 补一次 play
+- 页面：被按停后改为无限重试阶梯 1.2s/3s/8s/20s/45s/60s，不再试一次就放弃；连拉3次仍不动则就地重挂（5分钟冷却）
+- 停用 PodKeep 静音音轨（多余的第二路 USAGE_MEDIA 输出）；渲染进程 IMPORTANT 策略保留
