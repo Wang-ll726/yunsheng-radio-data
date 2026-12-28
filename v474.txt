@@ -1,0 +1,4 @@
+v2.6.309 / code 474
+调频旋钮 26vh→30vh（实测 700x316 下直径 82→95 CSS），align-self 改 end 并落到底，旋钮底 146→164。
+音量旋钮向上：.knobcol.small 底边距 6px→clamp(10px,3.2vh,20px)，直径 22vh。
+顶栏四个铵改成同尺寸同款圆形：--topd:clamp(28px,8vh,40px)，FM/TV 不再用胶囊分段（去底、去内阴影），每个 .bs 站成圆形、与 .power 同底同描边；实测 FM 28、TV 28、播客 28、片库 28，全部圆。
