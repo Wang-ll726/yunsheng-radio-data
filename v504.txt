@@ -1,0 +1,11 @@
+v2.6.339 code=504 2026-12-28
+问题：点顶部媒体卡的暂停，媒体卡立刻消失（任务还在）——因为暂停被当成退出，直接 stopService。
+改动：
+- PlaybackService 新增 ACT_HOLD / hold(ctx)：暂停时先 startForeground 再 stopForeground(DETACH)，通知与 MediaSession 保留，PlaybackState 置 PAUSED，放掉 CPU/Wi-Fi 锁，15 分钟内没恢复就自收
+- 通知 setOngoing(playingState)，暂停时挂 deleteIntent → ACT_STOP，划掉即彻底停
+- 新增桥 stopPlaying() → stopService，用于退出/换模块/定时到点/调台失败
+- 页面 notifyNative / setAudible 增加 hard 参数：暂停只 setPlaying(false)（降级保留卡片），hard 才调 stopPlaying
+- 媒体卡的 toggle 在播放中改为 pauseLocal（不再 togglePower(false) 把电台关掉）
+- 硬停点：电源关闭、调台失败、退出电视、退出 App、关后台播放切后台、开片库、播客 stopPlay / __stopPod
+校验：node --check 通过；playwright 无 JS 报错；pauseLocal→setPlaying(false)、pauseLocal(true)/powerOff→stopPlaying；versionCode=504/2.6.339
+备份：radio_src/tpl.html.bak_v26339_hold、拾光盒子_v26339_hold.apk
