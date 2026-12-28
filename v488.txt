@@ -1,0 +1,18 @@
+拾光盒子 v2.6.323 (versionCode 488)
+
+本轮：播客后台（熄屏）续播加固——“停一阵/一卡一卡、亮屏才恢复”
+
+原因判断（按代码路径）：
+1. 页面看门狗“30 秒没进度就 setAudible(false)”在后台会误伤：服务一撤，前台服务 + CPU/Wi-Fi 锁全放，进程落进 Doze，连心跳也没了，只能等亮屏。
+2. 卡顿判活太宽（30 秒）+ 退避到 120 秒，单次卡顿会被拖成“停半分钟”。
+3. 熄屏保活只有服务 20 秒一次 podbeat，频度不够。
+
+改法：
+- 页面：卡顿阈值 30s→8s（先 play()，4 秒不动再由 bgResume 重挂）；被系统按停 20s→6s
+  退避 8→16→32→64（上限 60s，原 120s）
+  看门狗：120s（后台 10 分钟）才认命，不再后台 30s 就撤服务
+  visibilitychange 回可见且 __podAudible：立刻 bgResume，不等心跳
+  新增 window.__bgKickPod() 供原生 5 秒心跳驱动
+- 原生 PlaybackService：播客熄屏心跳 20s→8s
+- 原生 MainActivity：熄屏时 5 秒心跳同时踢 __bgWatch + __bgKickPod（双通道）
+- release_id 7724237343495327010 finished
