@@ -1,0 +1,11 @@
+v2.6.341 code=506 2026-12-28
+修：播客页点播放/暂停无效、图标一直停在“播放中”。
+根因：换成原生播放后，MediaPlayer 的“缓冲结束/状态跟手”事件（MEDIA_INFO_BUFFERING_END → playing）会在用户已暂停之后才到，适配器把它当成“开始播放”，把 paused 翻回 false；页面随后认为没暂停，再点就还是 pause，表现成按钮失效。
+改动：
+- 适配器加 userPaused：pause() 置 true、play()/换源置 false；prepared/playing/waiting 事件在 userPaused 时一律不上报，不翻状态
+- pause() 同时调 npPause 并在退回元素时也 el.pause，避免两边抢
+- SysPlayer：已暂停（wantPlay=false）时不再上报 waiting/playing
+- 换源时 st.ct 归零，新一集不再沿用上集进度（上一版切集会在上集位置起播）
+- 删掉页面上剩余的 runDiag 诊断残留（无对应 DOM，纯死代码）
+验证（本地 http 模拟完整流程）：暂停→paused=true；再投一个 spurious playing→仍 paused；再点→npPlay；倍速→npRate 1.25；拖进度→npSeek 300000；下一集→npOpen pos 0；最小化→toBack；FM 暂停仍 setPlaying(false)、关电源仍 stopPlaying
+备份：radio_src/tpl.html.bak_v26341_pausefix、拾光盒子_v26341_pausefix.apk
