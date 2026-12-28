@@ -1,0 +1,12 @@
+拾光盒子 v2.6.320 (versionCode 485)
+
+本轮：FM 闹钟音量
+- 页面接管后（电台起播）以当前音量旋钮为基值做渐强：22% 起，30 秒线性升到 60%
+  起播那一刻的增益（ok() 里的 rampVol）同样乘该系数，避免先满后落抖一下
+  音量旋钮上下调时也按系数走（setVolNow/rampVol 两处）
+  闹钟结束（notifyNative(false)/__alarmActive=false）立即恢复为旋钮原音量
+- 原生 AlarmService：保底铃 + 电台流统一元素增益 22% → 62% / 30 秒
+  断流重连不回到起点（继续往上爬）；onPrepared 先按当前增益设 volume
+  本轮响铃结束（stopAlarmPlayback / onDestroy）才把起点归零
+  系统闹钟音量为 0 时临时抬到 38%（原 60%），响完还原
+- 构建：1361901 字节页面，APK ~604KB；release_id 7724206314889825249 finished
