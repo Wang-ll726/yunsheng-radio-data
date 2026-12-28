@@ -1,0 +1,14 @@
+拾光盒子 v2.6.326 (versionCode 491)
+
+医保诊：诊断放错位置，已搬进播客自己的设置
+
+用户反馈：v2.6.325 的诊断行放在 FM 设置页，播客播放时看不到，“什么也没有”。
+
+本轮改动：
+- 删除 FM 设置页的「播客熄屏状态」行
+- 播客设置页 > 诊断 新增「熄屏续播」面板：出声 / 进度 / 就绪 / 判卡 / 复活 / 跳片 / AudioContext 状态，以及原生信息（前台服务在否 / 屏幕灭否 / 媒体模式 / 电池优化豁免）
+- 新增事件日志（最近14条，显示末8条）：系统按停→拉回、复活 play()、重挂音源 @Xs、上下文 suspended→resume、元素 stalled/waiting/error、转入后台/熄屏、回到前台
+- 面板停在该页时每 2 秒自动刷新，另有「刷新」按钮
+- 原生新增 JavascriptInterface podBgInfo()；PlaybackService 加 metaModeOf()/alive()
+- 无头环境验证：面板正常输出，无 JS 报错
+- release_id 7724253375314840858 finished
