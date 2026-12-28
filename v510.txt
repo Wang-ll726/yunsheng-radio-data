@@ -1,0 +1,6 @@
+v2.6.345 / code 510 / 2026-12-29
+
+- 修：退出 App 后电台声音还在播
+- 根因：声音已交给原生 MediaPlayer，不再随 WebView 销毁而停；原退出流程只停前台服务与通知，没停播放器
+- SysPlayer 新增 stopIfAny()；PlaybackService.onTaskRemoved / onDestroy、MainActivity.quitApp、onDestroy(isFinishing) 都会调停
+- 后台播放不变：按返回键仍在播放时退到桌面（设计如此）；划掉任务、设置里退出、睡眠定时到点都会彻底停
