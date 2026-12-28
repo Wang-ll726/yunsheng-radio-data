@@ -1,0 +1,4 @@
+v2.6.333 code=498 2026-12-28
+- 撤掉播客音频焦点（AUDIOFOCUS_GAIN），不再压停其他应用，允许多应用同时出声
+- 保留静音 AudioTrack(USAGE_MEDIA/CONTENT_TYPE_MUSIC, 音量0) 作为活跃输出，维持系统"正在播放音频"登记
+- PodKeep 去焦点后单靠活跃输出能否抗熄屏待真机验证
