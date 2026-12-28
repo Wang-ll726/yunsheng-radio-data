@@ -1,0 +1,5 @@
+v2.6.305 / code 470
+FM 横屏沉浸：进横屏（min-aspect-ratio:1/1）自动 YSBridge.setImmersive(true) 藏系统状态栏，导航栏保留；退回竖屏/进视频(vfull)/播客(pod-open) 自动恢复。注意该脚本必须写在 <script> 里，误插进 <style> 会弄坏 CSS 导致竖屏冒出 cleanbar。
+VU 表从波形层里拿出来：grid 新增第二列 clamp(54px,15vh,96px) 专放 VU，与波形并排不重叠。
+底栏 8 个按钮统一--kw(clamp(38px,7vw,56px))、同高 100%，选台库与齿轮也进同一尺寸。
+音量旋钮 align-self:end 贴到底（下移 ~24px）。
