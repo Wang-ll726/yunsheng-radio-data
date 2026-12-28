@@ -1,0 +1,13 @@
+拾光盒子 v2.6.330 (versionCode 495)
+
+决定性证据：卡顿时 `就绪 4`、`缓冲前瞻 694.2s`、`网络 1(IDLE)`——数据、内存、网络全部正常，媒体时钟被按住。不是取数据的问题。
+
+结构差异：FM 的 <audio> 接在 Web Audio 图里（createMediaElementSource → gain → limiter → analyser → destination），播客是裸 <audio>。两者的音频出口不同：FM 走 AudioContext 的输出流，裸元素走元素自己的 sink，后者在熄屏时会被按住。
+
+本轮：
+- 新增 podWire()：把 <audio> 接进 Web Audio 图（gain=1 → limiter → analyser → destination），播放/暂停/进度/音量仍由元素自身控制
+- 在 playAt（用户手势）里接入图，保证上下文能 resume；podRevive 也补接
+- 去掉原先那个独立的静音振荡器上下文（不再需要，且会多占一路输出）
+- 诊断新增「出口 Web Audio 图/元素直出」与「电平 RMS」：在播但电平 0 就是出口被按住
+- 无头验证：接图后音频正常出声（lvl 0.045、进度前进、缓冲 58.6s）
+- release_id 7724271828411321295 finished
