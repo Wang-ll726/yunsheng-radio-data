@@ -1,0 +1,10 @@
+v2.6.344 / code 509 / 2026-12-29
+
+- 电台(FM)音频改由原生 MediaPlayer 出声，与播客共用一条播放器，用 npCh 分频道
+- 页面新增 FM 适配器 makeFmNative()：对外形似 <audio>，src/play/pause/volume/readyState/事件齐备
+- 系统播放器下波形改为按音量的律动（频谱取不到；Visualizer 需录音权限，不加）
+- 三段均衡改走系统 Equalizer，3.2 倍补增益改走 LoudnessEnhancer
+- 单声道仍走 Web Audio，所以打开单声道时电台自动留在网页播放器
+- 个别源系统播放器解不了（编码/清单不支持）时，该源自动退回网页播放器再试，只影响那一条线路
+- 熄屏看门狗在原生播放时不再插手，改由 6 秒巡检按原生 isPlaying 兜底
+- 播客侧补 npCh('pod') 认领频道
