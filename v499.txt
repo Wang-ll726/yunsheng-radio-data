@@ -1,0 +1,5 @@
+v2.6.334 code=499 2026-12-28
+- 精简播客保活：拆掉 Web Audio 图（podWire/podCtx）、currentTime+=0.3 微跳、卡住就重挂 src、页面 5s 巡检与原生硬重挂的多路互抢
+- 只留一条判活：原生 podbeat(8s)/bgKickPod → bgTick(页面 15s 兜底)，唯一动作是被系统按停时 play() 一次
+- podRevive 仅保留“元素真报错”时重挂一次；不再有焦点、不再自动切本地缓存
+- 无头冒烟：无 JS 报错，__podDiag 可用，__podFocusBack 已移除
