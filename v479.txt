@@ -1,0 +1,4 @@
+v2.6.314 / code 479
+- 修沉浸反向逻辑：vfull（画面全屏）时任何转屏/resize 不再把状态栏叫回来（full?true:mq.matches）
+- 横屏 VU 不可见时 vuTick 直接返回，省每 130ms 的指针计算
+release 7724185291963534285
