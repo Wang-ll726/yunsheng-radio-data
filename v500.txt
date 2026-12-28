@@ -1,0 +1,5 @@
+v2.6.335 code=500 2026-12-28
+- 真因假设：WebView 渲染进程在“不可见”时被降到后台优先级，CPU/音频管线被压 → FM 与播客同时“一卡一卡、亮屏即好”
+- MainActivity: web.setRendererPriorityPolicy(RENDERER_PRIORITY_IMPORTANT, true)（API26+），渲染进程不再随界面降级
+- 去掉心跳里的 web.onResume()（每5s 反复把隐藏页标成可见再标回隐藏，干扰音频输出），只留 resumeTimers()
+- 图谱：499 已把播客保活收敛为单条判活 + 元素直出
