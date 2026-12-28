@@ -1,0 +1,3 @@
+v2.6.310 / code 475
+收藏块长不高的根因：.favcard 写死 height:56px，上一版只把容器（行4）抬到 54，格子仍是内容高。改 .favs grid-auto-rows:minmax(0,1fr) + align-content:stretch，.favcard height:100%，字号 b→clamp(13px,3vh,20px)、span→clamp(9px,1.6vh,12px)。实测卡片 128..182 满高。
+顶栏四钮平均分布：.bandsw 横屏改 display:contents，让 FM/TV 两颗 .bs 直接成为顶栏的兄弟项；.right 宽 clamp(140px,23%,300px)、justify-content:space-between，四颗圆（实测 533/576/619/661）等距铺开。
