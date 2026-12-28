@@ -1,0 +1,17 @@
+拾光盒子 v2.6.324 (versionCode 489)
+
+本轮：播客熄屏“10 分钟一停、亮屏才回、再 5-6 分钟又卡”的根治
+（488 只做了心跳/重挂提速，证明重挂同一 URL 仍是赌网络，不够）
+
+新机制：熄屏自动本地缓存 + 改播 file://
+- 原生 MainActivity 新增桥：podCachePath(url) / podCacheStart(url)
+  下载到 cacheDir/podaudio/<md5>.audio，支持 Range 断点续传、6 次重试（2.5s 间隔）、8s 一次心跳不受影响
+  只保留最近 4 集（按 mtime 清旧的），下载完回调 window.__podCacheReady(path,url)
+- 页面：
+  visibilitychange 转后台/最小化且 __podAudible → 自动开缓存下载
+  熄屏时 bgTick：缓存已在就立即换本地（不再跟网络搏命）
+  podRevive 前先试本地缓存，有则直接本地播，不重挂网络
+  缓存下完且仍是当前集 + 仍在该出声 → 跳到同一位置播 file://，toast“已转本地缓存播放”
+  P.objUrl 清掉（不再复用蜻蜓 blob），__podDiag 新增 stn/locN/local/rs 便于真机排查
+- WebSettings 早已开 allowFileAccess / fileURLs，file:// 媒体可播
+- release_id 7724243372617944025 finished
