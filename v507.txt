@@ -1,0 +1,10 @@
+v2.6.342 code=507 2026-12-28
+修：播放/暂停按钮状态不对（上一集/下一集正常，说明起播链路无问题，问题在 play/pause 的事件闭环）。
+根因：适配器只发了 playing/pause，没发 play 事件；而页面把“暂起前台服务/媒体卡、更新图标”绑在 a.addEventListener('play') 上。于是暂停后再点播放，声音回来了但服务/通知/图标没人举，表现为按钮看起来没反应；“暂停后状态不回收”也是同源。
+改动：
+- 适配器 play()：若原来是暂停态，立即 fire('play')+fire('playing')
+- 原生 prepared/playing 从暂停态进入时补发 'play'
+- 适配器 pause()：立即 fire('pause')（不等原生回声）；原生 paused 事件去重，避免双报
+- 维持上一版 userPaused 门槛：用户暂停后不被后到的 playing 翻回
+验证（本地 http 全流程）：playing→paused（audible 变 false + setPlaying(false)）→resumed（npPlay + setPlaying(true)）→3 秒后仍稳定；倍速 npRate 1.25、拖进度 npSeek 300000、下/上一集 npOpen 位置 0、最小化 toBack 均正常
+备份：radio_src/tpl.html.bak_v26342_playfix、拾光盒子_v26342_playfix.apk
