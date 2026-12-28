@@ -1,0 +1,4 @@
+v2.6.306 / code 471
+横屏顶不上去的真因：原生已藏状态栏并给 content 根让位，页面 .wrap 又用 max(env(safe-area-inset-top),var(--sat)) 留了一次，双重留白。改为 padding:0 3px 2px。
+VU 改为 justify-self/align-self: stretch，吃掉整行高度，与波形框上下等高并列在它右侧（不再居中悬浮）。
+去掉 logo 铭牌（.grille display:none），右列整列让给两旋钮，调频 26vh / 音量 23vh 放大并跨行 2-4。
