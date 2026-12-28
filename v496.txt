@@ -1,0 +1,12 @@
+拾光盒子 v2.6.331 (versionCode 496)
+
+上一版证据：接 Web Audio 图后仍然 6 分多钟停一次（16:43:31 接入 → 16:49:31 被按停），且 判卡 0 / 复活 0——说明熄屏期间页面的 5 秒心跳根本没跑，不是播放逻辑没救，而是保活通道自己断了。
+
+本轮：
+- 原生心跳计数 bgBeats/bgLastBeat，podBgInfo 输出「心跳 N 次 · Xs 前」，直接看保活是否先死
+- 每次心跳先 web.onResume() + resumeTimers() 再把 WebView 标回可见，随后踢 __bgWatch/__bgKickPod/__podForceRevive
+  （Chromium 会把隐藏页当后台页处理，定时器降频、页面状态被压；不先唤醒，踢进去的 JS 排队不跑）
+- 新增 __podForceRevive：只在「该出声却停着」时硬重挂，正常播放不打扰
+- 暂停监听升级：play() 拉不回 3.5 秒后自动整段重挂
+- 编译与页面检查通过
+- release_id 7724276515026947337 finished
