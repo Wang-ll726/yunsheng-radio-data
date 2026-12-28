@@ -1,0 +1,20 @@
+拾光盒子 v2.6.325 (versionCode 490)
+
+本轮：废掉“整段下载换本地”的主路径，改为照搬 FM 的熄屏机制
+
+FM 为何能熄屏长放（代码依据）：
+1. 音频进 Web Audio 图（createMediaElementSource → gain → limiter → analyser），渲染线程一直热着
+2. 每 6 秒的巡检里 actx.state==='suspended' 就 resume()
+3. audio 的 pause 监听：隐藏 + 想播，1.2 秒后重 play()
+4. 隐藏时用 readyState<=1 判死，而不是用时间戳
+
+播客原来只有裸 <audio>，没有 1/2/3，所以熄屏几分钟就被系统压停。
+
+本轮改动（v2.6.325）：
+- 新增 podAudioKeep()：专用 AudioContext + 近似无声正弦（gain 0.0001）常驻，suspended 就 resume；bgTick 每次、回前台都叫一次
+- auEl 挂 pause 监听（同 FM）：隐藏 + __podAudible + 非用户暂停 → 1.2s 后重 play；playing 时清 __podUserPaused
+- 后台 readyState<=1 且 45s 无进展 → bgResume（FM 同款判据）
+- preload none → auto
+- 取消“熄屏自动整段下载 / 自动切 file://”主路径（podCacheStart 不再自动调），本地缓存仅保留为手动/兼容能力
+- 设置页新增只读行「播客熄屏状态」：出声/进度/就绪/判卡次数/复活次数/上下文状态，便于真机定位
+- release_id 7724245782774025394 finished
