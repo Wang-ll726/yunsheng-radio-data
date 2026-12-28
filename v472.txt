@@ -1,0 +1,4 @@
+v2.6.307 / code 472
+左列合并为「一列 + 右旋钮列」：readout/刻度/台卡/波形/VU/底栏统一右界（显屏图里量到 11..525 CSS，全部对齐，不再有长出一截的显示条）。
+VU 不再是独立悬空卡片：wave 右侧让出 --vuw 宽度，VU 用同一格 justify-self:end 贴右界、stretch 等高，wave 右圆角归零 → 两块连成一框，VU 在框内右端。
+原生 setImmersive：只藏状态栏（时间/电量），导航栏（返回键）保持显示；content 根按 systemBars+displayCutout insets 设 padding，面板避开摄像头孔与返回键区。
