@@ -1,0 +1,8 @@
+v2.6.338 code=503 2026-12-28 清理版（原生改造前的干净基线）
+- 删：PodKeep.java（静音音轨 + 拆掉焦点后的残留）、PodStream.java（边下边播代理）、podCache 整套（podCachePath/podCacheStart/podDl/md5 + __podCacheReady）
+- 删：页面诊断簇（__podDiag/__podDiagFill/sleepDiagFill/__podSleepDiag/__podDevPause/dlog 及其全部调用）
+- 删：P.opt.proxy / P.psrc / podStreamUrl / podStreamPos / 127.0.0.1 回退分支
+- 删：__podForceRevive（与 __bgKickPod 重复）、__podStolenN 计数器、UI 里的诊断绑定
+- 保留：可见性保活（10s onResume+resumeTimers）、按进度判活的 5/15/30/60s 阶梯、__audioFree 音频让出补播、renderer priority IMPORTANT
+- 校验：node --check 通过；无头冒烟无 JS 报错；aapt2 versionCode=503/2.6.338
+- 备份：radio_src/tpl.html.bak_v26338_clean、拾光盒子_v26338_clean.apk；src 目录里 .bak_* 旧备份已清除
