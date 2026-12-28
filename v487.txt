@@ -1,0 +1,11 @@
+拾光盒子 v2.6.322 (versionCode 487)
+
+本轮：退出播客回 FM 即开播
+- 新增设置项「退出播客即开播」（设置页 > 播放，默认开）SET.podFm
+  开：退出播客（返回键/关闭）时若 FM 是关机态，自动开机并开播当前台；无当前台则播列表首台
+  关：保持旧行为——只在进播客前 FM 确实在响时才恢复
+- 实测三场景：
+  A FM 关机→进播客→退出：power=true, cur=CNR-1 中国之声, playing=true
+  B 开关关掉：power=false, playing=false（只回界面不出声）
+  C FM 原本在播：退出后继续播同台
+- release_id 7724222026630434011 finished
