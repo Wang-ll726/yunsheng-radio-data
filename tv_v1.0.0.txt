@@ -1,0 +1,5 @@
+TV 版 v1.0.0 (code 1)
+- 包名 com.yunsheng.radio.tv，与手机版/网页版并存，可同时安装
+- 增加 LEANBACK_LAUNCHER + TV 横幅图，电视主页直接可见
+- 取消 touchscreen/leanback/location 硬依赖，Android 10 电视与盒子可装
+- 注入遥控器方向键焦点导航（焦点限制在当前层面）、确认键点击、返回键退二级页；字号放大 118%
