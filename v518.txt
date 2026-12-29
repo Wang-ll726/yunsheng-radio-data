@@ -1,0 +1,1 @@
+518 2.6.353 全量代码清理：删 5 个从未调用的页面函数（codeFs/dedupe/libBrightLoad/setHis/podReload）、3 个未调用 Java 方法（podBgInfo/stopAlarmPlayback/q）、重复的 alive() 与 isAlive() 合并；把 22 处重复的原生桥 try/catch 写法收成 ysCall()，4 处重复的「存一下当前进度」收成 saveCur()。功能无变化。
