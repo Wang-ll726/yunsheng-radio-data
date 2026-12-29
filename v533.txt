@@ -1,0 +1,10 @@
+拾光盒子 v2.6.368 (code 533)
+
+片库接口源：
+- srcDup 改为只比接口地址，多仓 m.json 共用站点不再整份误杀
+- 新增 siteKeySet()：已在别的接口里的站点不再重复入列，提示合并数量
+- 添加超时 14s -> 22s（apibdzy 这类 list 要 9-15s 的站能吃下）
+- 设置页左栏新增「上一次添加结果」逐条日志：✓ 已加 / = 重复 / ! 失败，带原因
+- 实测 11 条地址 -> 9 条唯一 -> 8 个源（内置+hhzy+gh-proxy m.json+guangsu+szyyds json+apibdzy+wujin+huya）；jyzy 与内置同址、raw.liucn 与 gh-proxy 同内容，按重复合并
+
+三端：APK 533 / TV 1.0.4-tv (code 533) / Web 已部署 app_17m6rftymzm
