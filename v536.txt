@@ -1,0 +1,10 @@
+拾光盒子 v2.6.371 (code 536) — 仅手机版
+
+新增播客离线下载：
+- Java: PodDl（单文件 HTTP Range 断点续传、.part 再改名、index.json 任务表、仅 WiFi / 上限 / 按最久没听自动清理）+ DlService（dataSync 前台服务，下完自退）
+- 桥：dlStart/dlPause/dlResume/dlDel/dlPauseAll/dlList/dlInfo/dlWifi/dlClean/dlTouch
+- 页面：分集行 ⤓ 下载与进度/✓ 角标、顶栏「离线」表（播放/暂停/继续/删除、占用与上限）、设置页离线区块
+- 播放：已下载的集直接读本地 file://，断网/源站挂了照听；下载请求补 Referer
+
+备份：radio_src/_backup_v26370/、拾光盒子_v26370_pre_poddl.apk
+网页版/TV 未改动
