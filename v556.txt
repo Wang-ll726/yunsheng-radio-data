@@ -1,0 +1,18 @@
+v2.6.391 / code 556  四模块严格互斥（一次只有一个在跑）
+
+目标模型（用户定的）：开机进 FM 即连接播放；从 FM 主界面右上按钮进 2/3/4；进时 FM 停播断连，退回 FM 时该模块停播断连；四个模块永不同时运行。
+
+本版修的三处漏点
+1 电视画面/伴音不随模块切换而停：openLib / 播客 open 里原本一次都不关电视，电视声音走 #tv 元素，mediaFrozen() 只暂停 FM 的 audio，管不到它
+   → 新增 window.__tvStopForModule()：tvSysVolLeave + vFull0(false) + exitVideo(false)（false=不退回首播伴音）+ tvNavClose + stopAudio + notifyNative(false,true)，并把 state.cur 退回进电视前那台，回 FM 才有台可续
+   → 片库入口、播客入口都先调它；若进模块前是电视态，把 wasPlay0 置 true（回 FM 时会续播广播）
+2 波形/VU 表在模块内切换时仍在画（110ms / 130ms）
+   → 新增 window.__fmPaint(on)；进片库/播客/电视时 stopPaint()，回 FM（closeLib / hideShell / exitVideo）时 startPaint()
+   → visibilitychange 回前台时改成 !mediaFrozen() 才 startPaint，否则在片库里回前台又把画接上
+3 上一版已做的 FM 硬静音（先压音量再暂停、不等主线程）与本版合起来，FM 侧现在是：不播、不拉流、看门狗早退、不重连
+
+保留的例外（用户在需求里明确要过，不算漏洞）：
+- 播客「最小化」：用户主动点最小化时声音继续（网络继续），回 FM 主界面时仍在后台播，直到点停止或进其他模块
+- 离线下载：走原生 DlService，切模块也继续下（有意设计）
+
+不改界面。本地：node --check 通过；800×361 无头实测「电视在播时报片库」→ state.video=false、#tv src 已清空、fmSilence/stopPlaying 被调、wasPlay=true（退出片库会续播）、无 pageerror。
