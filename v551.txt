@@ -1,0 +1,11 @@
+拾光盒子 v2.6.386 / code 551
+
+修复「进画面跳几下但没全屏」：日志证明 setCinema(true) 之后紧跟着成组的 setImmersive(true)，把看画面全屏顶成面板式（wantCine 被清、导航栏回来）。
+
+1) 页面新增 window.__lpOn()（#libPlay 是否 on）。
+2) 电视侧 resize sync：__lpOn() 为真时只发 setCinema(true)，不再发 setImmersive。
+3) libFull：播放器开着时改发 setCinema(true)，两处补枪同样只确认 cinema。
+4) lpCinema(false)：先显式 ysCall('setCinema',false) 松全屏，再回面板式 setImmersive。
+5) 原生 PlayBridge.setImmersive：wantCine 为真期间任何面板式请求直接丢弃并记 CINE ... IGNORED(cine)。
+
+保留 v550 的 cineHold 自检与 CINE 日志。本地 stub 回归：进入播放器后只剩 setCinema 调用，setImmersive 只出现在 lp=false 的面板阶段。
