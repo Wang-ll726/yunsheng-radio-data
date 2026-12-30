@@ -1,0 +1,17 @@
+v2.6.388 / code 553  片库审计修复
+
+P0
+1 详情页分集分级铺开：首屏 120 集 + 「继续加载 · 已显示 N/M 集」，可到 320 集全出（原 ok.slice(0,120) 硬截断）
+2 关播先存位置再清 src：savePos(at) 支持传位置、阈值 10→5，closePlay 取 currentTime 后落盘（原来清完 src currentTime 归 0，记录成 undefined）
+3 详情页请求代际：openDetail 加 L.detReq + live() 校验，连点两部片不再串标题/分集
+4 多源文案：>4 个源时写「前 4 个源 · 可切换（共 N 个）」，与实际只渲染 4 个入口一致
+
+P1
+5 设置页 render 重建前取出 #lbTa 的值与焦点，重建后回填（站点识别收尾时不再清空正在输入的地址）
+6 退出片库后停止后台活动：discoverAll 入口、addSrc 入口、批量 step、逐条重检 nx 加 __libOn 守卫；识别完成/失败 toast 只在片库内弹；延迟 600ms 的自动识别也再判一次
+7 site.dropTid 改为 site.drop[catKey] 按「站点|分类|页」记录，同一站并发取多分类不再互相覆盖误撤分类结果
+8 CATC 内存分类缓存超 120 键按最旧淘汰至 100
+9 ys.libhis 上限 300 条，超出按 ts 淘汰最旧（长剧 320 集不再无限膨胀、不再每 5s 全量 stringify 一大坨）
+10 首页铺开张数不再每批自动 +120；openLib 重置 L.show=120 / epN=120 / epTotal=0
+
+未做（另起一版 P2）：playUrl 重复 4 行、死代码 SETL/LK/loadSet/saveSet/L.busyT0/lpIdleT/L.detN/L.q、htmlHome 不可达分支、fmt 与 fmtDur 合并、epStep idx=-1 处理
