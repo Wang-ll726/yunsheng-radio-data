@@ -1,0 +1,12 @@
+v2.6.389 / code 554  片库 P2 清理（不碰画面比例）
+
+1 playUrl 开头重复摆 UI 4 行合并：改为先 closePlay(true) 拆干净旧 src/hls，再摆一次 on/标题/lpMsg/菜单/画面
+2 删片库内死代码：SETL 对象、LK 键、loadSet()、saveSet()（片库那份从未被调用）及 openLib 里的 loadSet() 调用
+3 fmtDur 与 fmt 重复：删 fmtDur，历史尾巴改用 fmt().replace(/^0(?=\d:)/,'')，5 分钟以上显示变为 1:02:05（原来 62:05）
+4 删只写不读字段：L.busyT0（3 处）、L.detN（4 处）、L.q（7 处写入 + L 初始字段）
+5 删只声明只 clear 从不赋值的 lpIdleT 与其 clearTimeout
+6 htmlHome 删不可达的第二个 if(!L.srcs.length)
+7 epStep：playEp 存下当前地址 L.pl.u；idx=-1 时先按地址再定位；仍未知时 prev 提示「已经是第一集」不再重播第一集（本地实测：未知位置按上一集，标题不变）
+
+画面比例（原始/16:9/4:3）按用户要求本次未动。
+本地：node --check 通过；800×361 无头实测连播两集正常出画面、标题跟随、无 pageerror；历史时长 125s=2:05、3725s=1:02:05。
