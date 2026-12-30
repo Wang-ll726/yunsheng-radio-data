@@ -1,0 +1,18 @@
+v2.6.390 / code 555  换模块「残留 FM 声音」排查与修复
+
+根因（读代码定位）
+1 App 内 FM 并不由 WebView <audio> 出声，而是 makeFmNative 适配器交给原生 SysPlayer(MediaPlayer)
+2 页面 audio.pause() → bridge.npPause() → MainActivity 里是 act.runOnUiThread(...) → SysPlayer.pause() → mp.pause()
+   整条路要先在主线程排队；换模块的同一瞬 WebView 正在做新页面排版/首屏渲染，主线程一忙，mp.pause 就排到后面，
+   叠加机型级音频缓冲，就成了「切过去还有几秒声音」
+3 另外 pauseLocal 原本只按 state.playing 判定，hover 在 wantPlay（正在缓冲起播）时可能根本不发暂停
+
+修法（不等主线程）
+- SysPlayer.silence()：在 JS 桥线程上直接 mp.setVolume(0,0)，再 post 一次 pause；先让声音归零，pause 晚到也无所谓
+- SysPlayer.play()：起播前把 setVolume(vol,vol) 还回来，避免 resume 静音
+- MainActivity 新桥 fmSilence()；página pauseLocal(hard) 里 hard 分支先压增益（Web Audio 路径）+ 调 fmSilence + 非原生路径 audio.volume=0
+  注：原生适配器 volume 会回写 SysPlayer 音量字段，所以压 0 只对非原生路径做
+- 新增 window.__fmSilence()；openLib 第一件事静音（先记 wasPlay 再静音，否则 closeLib 不会把电台恢复），播客 open() 同样走它
+- 静音只 pause 不拆源：不调 stopAudio，避免回电台重新 prepare 多等一两秒
+
+不改界面。本地：node --check 通过；800×361 无头实测进片库时 fmSilence+stopPlaying 都被调到、state.playing=false、wasPlay=true（关片库会续播）、无 pageerror。
