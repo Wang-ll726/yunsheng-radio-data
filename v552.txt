@@ -1,0 +1,10 @@
+拾光盒子 v2.6.387 / code 552
+
+1) 全屏已成功，但误弹「系统栏没能隐藏」：原来自检靠 window.innerHeight 变高判断，WebView 视口不跟着变高就误报。
+   新增原生桥 barsVisible()（读 WindowInsets 的 statusBars/navigationBars isVisible），页面 800ms 后直接问原生，只有真没藏住才重发 setCinema 并提示。日志里原生早就是 sb=0 nb=0。
+
+2) 画面比例重做：不再依赖 object-fit 自动算与 vw/vh + transform（WebView 里易算歪）。
+   新增 lpFitLayout()：按 #libPlay 实测宽高与 videoWidth/videoHeight 算出 px，直接写 width/height/left/top 居中。
+   原始 = 视频自带画幅（不裁切）；平铺 = cover；拉伸 = fill；4:3/16:9 = 按该比例做画框后填满。
+   触发点：切档、loadedmetadata/loadeddata/canplay、resize、orientationchange。
+   实测 800x361：2.39 片源原始=800x335(上下 13px 黑)，16:9=642x361，4:3=481x361；4:3 片源原始=481x361。
