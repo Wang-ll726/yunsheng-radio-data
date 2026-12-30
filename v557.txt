@@ -1,0 +1,15 @@
+v2.6.392 / code 557  离线下载「下完就收」收尾
+
+保留两个例外（用户确认）：播客最小化后台播、离线下载后台继续。本版只把「下载完成后自动结束」做干净。
+
+之前的问题（读 PodDl.java）：
+1 每下完一集就 DlService.stop()：多集连下时通知会闪一下，且服务被撤后进程可能被系统回收
+2 「仅 WiFi」且没 WiFi 时分：worker 每 15 秒看一次，最多 240 次 = 挂一个小时；这段时间 PodDl.busy() 恒为 true（waitnet 也算 busy），PlaybackService 的 Wi-Fi 锁会白拿着，线程也一直占着
+3 队列头是 waitnet 时整条队列被卡住，后面能下的也下不了
+
+本版：
+- 新增 stopServiceIfIdle()：只有队列里再没有 run/waitnet 才撤前台服务；逐集结束点都改用它
+- waitnet 上限 240 → 20（5 分钟），超时置 pause + err「等 Wi-Fi 超时，已暂停」+ notifyPage，worker 随即退出（无 run 任务 → stopService + return）
+- waitnet 分支先看队列里还有没有别的 run 任务：有就只标记继续，不让一集把整条队列卡住
+
+不改页面（页面字节数与 556 一致）。构建无 error:；dex 里确认 stopServiceIfIdle 与「等 Wi-Fi」文案。
