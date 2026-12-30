@@ -1,0 +1,34 @@
+v2.6.400 / code 558  FM 真律动试点（ExoPlayer 版播放器）
+
+【目标】FM 的波形与 VU 指针要跟着声音走。以前 MediaPlayer 是黑盒拿不到 PCM，页面只能按音量抖随机数（假律动）。
+
+【为什么换 ExoPlayer 而不是加权限】
+Visualizer 能取电平但必须 RECORD_AUDIO（收音机要录音权限，观感很差）。ExoPlayer 的 PCM 在 AudioProcessor 链里流经自己的代码，顺手算 RMS/三段能量，不需要任何权限；双拉流（WebView 再播一路做分析）流量翻倍，否决。
+
+【改动】
+1) 新增 appbuild/src/.../SysPlayerExo.java：与 SysPlayer 完全同接口的 ExoPlayer 实现
+   - 自定义 AudioProcessor 链 [TeeAudioProcessor(CtxTap), GainProc]
+     · CtxTap 在 handleBuffer 里按 16bit PCM 算 rms + 低/中/高三段能量（300Hz 一阶低通、3kHz 分界）
+     · GainProc 把音量做在 PCM 上 → 可以在任意线程立刻静音，换模块不用等主线程排队
+   - 必须守住的老行为：不抢音频焦点(setAudioAttributes(...,false))、WAKE_MODE_NETWORK 熄屏不掉流、
+     均衡/增益仍用系统 Equalizer+LoudnessEnhancer 挂自建 generateAudioSessionId() 上
+   - 显式关 offload / float 输出，否则处理器链被整段跳过 → 又拿不到 PCM
+   - 电平每 60ms 推一次 __npFmLevel({r,l,m,h,f})，只在真收到 PCM 时推；掉线补推一次 f=0 后闭嘴
+   - 直播 dur=C.TIME_UNSET 归零；prepared/playing/waiting/ended/error 事件沿用 __npFmEv
+2) SysPlayer 变成分发层：ch=fm 走 ExoPlayer，ch=pod 永远走 MediaPlayer（播客不动）
+   - 单条源起播就报错 → 该 url 记进 exoBad，以后这条源都走 MediaPlayer（自动回退）
+   - ExoPlayer 结构性异常 → exoDead，全部回退
+   - isPlayingNow / stopIfAny 带上 ExoPlayer，退出与换模块仍然一条收干净
+3) 页面 tpl.html：新增 fmLv + window.__npFmLevel；drawWave 最前面加第一优先分支「原生真实电平」，
+   没有数据(f=0/超700ms)才走原来的频谱/假律动/静止三条老分支
+4) build.sh：javac/d8 加 libs/exo-all.jar（内含 guava，别再单独加 guava.jar，否则 Beta.class 重复定义）；
+   打包改成 zip classes*.dex（适应多 dex）
+5) 补 src/com/google/common/util/concurrent/internal/InternalFutureFailureAccess.java：exo-all.jar 没带
+   failureaccess，补等价声明避免运行时 NoClassDefFoundError
+
+【验证】构建无 error:；dex 里确认 SysPlayerExo / TeeAudioProcessor / __npFmLevel；
+无头 playwright 验页面：喂 r=l=m=h=0.9 与 0.05 时 canvas 三种状态互不相同、无 pageerror。
+真机音频无法无头验证，待用户试台。
+
+【体积】653KB → 2.61MB（ExoPlayer 全量 + HLS）
+【备份】tpl.html.bak_v26392 / build.sh.bak_v26392 / MainActivity.java.bak_v26392 / 拾光盒子_v26392_dlend.apk
